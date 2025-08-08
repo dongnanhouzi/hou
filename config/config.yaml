@@ -1,0 +1,80 @@
+# Camera intrinsics (pinhole) for left/right cameras
+camera:
+  left:
+    width: 1280
+    height: 720
+    fx: 700.0
+    fy: 700.0
+    cx: 640.0
+    cy: 360.0
+    distortion: [0.0, 0.0, 0.0, 0.0, 0.0]  # k1,k2,p1,p2,k3 (assumed rectified)
+  right:
+    width: 1280
+    height: 720
+    fx: 700.0
+    fy: 700.0
+    cx: 640.0
+    cy: 360.0
+    distortion: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+# Stereo extrinsics: right_cam_in_left_cam
+stereo:
+  R: [1.0, 0.0, 0.0,
+      0.0, 1.0, 0.0,
+      0.0, 0.0, 1.0]
+  t: [ -0.10, 0.0, 0.0 ]  # baseline 10 cm along -X of left camera
+
+# SPAD intrinsics and extrinsics (SPAD frame to left camera frame)
+spad:
+  model: range_image  # range_image | point_cloud
+  width: 128
+  height: 128
+  fx: 120.0
+  fy: 120.0
+  cx: 64.0
+  cy: 64.0
+  R: [1.0, 0.0, 0.0,
+      0.0, 1.0, 0.0,
+      0.0, 0.0, 1.0]
+  t: [0.0, 0.0, 0.0]
+
+# Underwater enhancement parameters
+underwater:
+  enable_pre_enhance: true
+  enable_depth_aware_color: true
+  attenuation_beta_rgb: [0.08, 0.04, 0.02]  # per-meter for R,G,B (example)
+  clahe_clip: 2.0
+  clahe_tile_grid: 8
+
+# Stereo SGBM parameters
+stereo_matcher:
+  min_disparity: 0
+  num_disparities: 160  # must be divisible by 16
+  block_size: 5
+  p1: 120
+  p2: 240
+  disp12_max_diff: 1
+  uniqueness_ratio: 8
+  speckle_window_size: 50
+  speckle_range: 1
+
+# TSDF mapping
+mapping:
+  voxel_length: 0.02
+  sdf_trunc: 0.08
+  volume_unit_length: 4.0
+  depth_scale: 1000.0   # if depth is in meters, set depth_scale=1.0
+  depth_trunc: 6.0
+  integrate_color: true
+
+# Viewer
+viewer:
+  enable: true
+  mesh_update_interval_frames: 10
+
+# IO defaults (override by CLI)
+io:
+  left_video: ""
+  right_video: ""
+  spad_file: ""
+  time_sync_tolerance_ms: 30

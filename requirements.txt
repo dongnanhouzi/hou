@@ -1,0 +1,7 @@
+numpy
+opencv-python
+PyYAML
+scipy
+numba
+h5py
+matplotlib
